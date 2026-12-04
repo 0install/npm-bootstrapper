@@ -1,0 +1,16 @@
+calculation:
+  mode: ContinuousDeployment
+  branches:
+    # Mainline branches
+    develop:
+      increment: Patch
+      label: alpha
+    main:
+      label: beta
+      mode: ContinuousDelivery
+
+    # Stabilization branches
+    release:
+      label: rc
+    hotfix:
+      label: rc

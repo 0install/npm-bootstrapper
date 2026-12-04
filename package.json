@@ -1,0 +1,28 @@
+{
+  "name": "zeroinstall",
+  "version": "0.1.0-pre",
+  "description": "Runs Zero Install (0install) from your PATH or downloads it on-demand.",
+  "keywords": [
+    "0install",
+    "zero-install",
+    "package-manager",
+    "installer"
+  ],
+  "homepage": "https://0install.net/",
+  "bugs": "https://github.com/0install/npm-bootstrapper/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0install/npm-bootstrapper.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "0install": "bin/0install.js"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": ">=18.15"
+  }
+}
