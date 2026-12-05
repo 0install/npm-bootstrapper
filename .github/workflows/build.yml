@@ -1,6 +1,10 @@
 ﻿name: Build
 on: [push, pull_request]
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   build:
     strategy:
@@ -14,12 +18,12 @@ jobs:
         with:
           fetch-depth: 0
           show-progress: false
-      - uses: gittools/actions/gitversion/setup@v4.7.0
+      - uses: gittools/actions/gitversion/setup@v5.0.0
         with:
-          versionSpec: '6.7.x'
-      - uses: gittools/actions/gitversion/execute@v4.7.0
+          versionSpec: '7.0.x'
+      - uses: gittools/actions/gitversion/execute@v5.0.0
         id: gitversion
-      - run: npm version --no-git-tag-version ${{steps.gitversion.outputs.nuGetVersion}}${{github.ref_type != 'tag' && format('-{0}', steps.gitversion.outputs.shortSha) || ''}}
+      - run: npm version --no-git-tag-version ${{steps.gitversion.outputs.semVer}}${{github.ref_type != 'tag' && format('-{0}', steps.gitversion.outputs.shortSha) || ''}}
 
       # Build
       - run: npm pack
@@ -28,3 +32,8 @@ jobs:
       - name: Run '0install list' via npx
         shell: bash
         run: npx --yes ./zeroinstall-*.tgz list
+
+      # Publish
+      - name: Publish package (npmjs.com)
+        if: runner.os == 'Linux' && github.ref_type == 'tag'
+        run: npm publish --access public zeroinstall-*.tgz
